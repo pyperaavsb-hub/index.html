@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang='zh-CN'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Happy Birthday ❤️</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#020617;color:#fff;overflow:hidden}
+.page{position:absolute;inset:0;display:none;justify-content:center;align-items:center;flex-direction:column;text-align:center;padding:30px}
+.page.active{display:flex}
+button{padding:12px 24px;border:none;border-radius:24px;background:#fff;cursor:pointer}
+canvas{position:fixed;inset:0;z-index:-1}
+.gallery img{width:180px;height:180px;object-fit:cover;border-radius:18px;margin:8px}
+.small{opacity:.8;font-size:14px}
+.tiny-text{opacity:0.6;font-size:12px;margin-top:16px;}
+</style>
+</head>
+<body>
+<canvas id='c'></canvas>
+<div class='page active' id='p1'>
+<h1>Happy Birthday ❤️</h1>
+<p>Before anything...<br>I want to show you something.</p>
+<button onclick='go(2)'>Start</button>
+</div>
+<div class='page' id='p2'>
+<h1>July 4, 2008 🌌</h1>
+<p>I don't know what the sky really looked like that day.<br>But I think it was beautiful.<br><br>Because you came into this world.<br><br>And years later...<br>you came into my life too.</p>
+<p class='small'>Look up. We are always under the same sky.</p>
+<button onclick='go(3)'>Continue</button>
+</div>
+<div class='page' id='p3'>
+<h1>Hey, Birthday Girl.</h1>
+<p>I am not very good at making things like this.<br>Maybe this website is a little silly.<br>But I really wanted to make something by myself.<br>So... here we are.</p>
+<button onclick='go(4)'>Next</button>
+</div>
+<div class='page' id='p4'>
+<h1>My Wish</h1>
+<p>I hope you smile more.<br>I hope you stay healthy.<br>I hope good things find you.<br>And...<br>I hope one day I won't have to celebrate your birthday from far away.</p>
+<button onclick='go(5)'>Next</button>
+</div>
+<div class='page' id='p5'>
+<h1>Our Memories 📷</h1>
+<div class='gallery'>
+<!-- 你的三张图片链接 -->
+<img src="https://img.remit.ee/api/file/BQACAgUAAyEGAASHRsPbAAEWlfpqSAR0SCrKKwU717_YKIQ6TWrVdgACnh4AAlnEQFZiHgp4xTkDPzwE.jpeg">
+<img src="https://img.remit.ee/api/file/BQACAgUAAyEGAASHRsPbAAEWlftqSATIXI5ouPzR1JkHa7pk8IcF6AACnx4AAlnEQFYtauTYK8JNIDwE.jpeg">
+<img src="https://img.remit.ee/api/file/BQACAgUAAyEGAASHRsPbAAEWlf1qSAUYf7WUSUVQTtRRjtPhM1Kk5gACoR4AAlnEQFauhKCaWJTlCTwE.jpeg">
+</div>
+<p>These are still my favourite photos.</p>
+<button onclick='go(6)'>Last Page</button>
+</div>
+<div class='page' id='p6'>
+<h1>Happy Birthday ❤️</h1>
+<p>Thank you for being born.<br>Because if you weren't here...<br>I would never have met my favourite person.<br><br>See you soon.<br>I’ll make up for this birthday when we’re together. ❤️</p>
+<!-- 已删除原来的P.S.文字，保留彩蛋小字 -->
+<p class="tiny-text">Please ignore the bugs.<br>I tried my best 😂</p>
+</div>
+<script>
+function go(n){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById('p'+n).classList.add('active');
+}
+const c=document.getElementById('c'),x=c.getContext('2d');
+function r(){c.width=innerWidth;c.height=innerHeight}
+r();
+onresize=r;
+let s=[...Array(140)].map(()=>({
+x:Math.random()*c.width,
+y:Math.random()*c.height,
+r:Math.random()*2+0.4,
+a:Math.random()
+}));
+(function f(){
+x.fillStyle='#020617';
+x.fillRect(0,0,c.width,c.height);
+for(let i of s){
+i.a+=0.02*(Math.random()-.5);
+let al=Math.max(.2,Math.min(1,i.a));
+x.fillStyle='rgba(255,255,255,'+al+')';
+x.beginPath();
+x.arc(i.x,i.y,i.r,0,7);
+x.fill();
+}
+requestAnimationFrame(f)
+})();
+</script>
+</body>
+</html>
